@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Emir ANTRENMAN" />
+  <meta name="description" content="Kişisel antrenman, diyet, su ve gelişim takip uygulaması" />
+  <title>💪 Emir ANTRENMAN</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--                SPLASH SCREEN                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-logo">
+      <div class="splash-logo-badge">EA</div>
+      <h1 class="splash-title">Emir ANTRENMAN</h1>
+      <p class="splash-slogan">Disiplin Kazandırır.</p>
+    </div>
+    <div class="splash-loader">
+      <div class="splash-loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--                  APP SHELL                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="app" class="app hidden">
+
+    <!-- ─────────── TOP HEADER ─────────── -->
+    <header class="app-header" id="app-header">
+      <div class="header-inner">
+        <div class="header-logo">
+          <span class="header-logo-badge">EA</span>
+          <span class="header-logo-text">Emir ANTRENMAN</span>
+        </div>
+        <div class="header-actions">
+          <button class="header-btn" id="notif-btn" title="Bildirimler" aria-label="Bildirimleri etkinleştir">
+            <i class="fa-regular fa-bell"></i>
+          </button>
+          <button class="header-btn" id="refresh-btn" title="Yenile" aria-label="Yenile">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ─────────── MAIN CONTENT ─────────── -->
+    <main class="app-main" id="app-main">
+
+      <!-- ══════════════════════════════════ -->
+      <!--          TAB: ANA SAYFA           -->
+      <!-- ══════════════════════════════════ -->
+      <section class="tab-pane active" id="tab-home" role="tabpanel">
+
+        <!-- Greeting -->
+        <div class="home-greeting reveal">
+          <div class="greeting-text">
+            <h2 class="greeting-title">Merhaba Emir 👋</h2>
+            <p class="greeting-sub" id="greeting-sub">Bugün harika görünüyorsun!</p>
+          </div>
+          <div class="greeting-datetime">
+            <p class="greeting-date" id="live-date">—</p>
+            <p class="greeting-time" id="live-time">—</p>
+          </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row reveal">
+          <div class="stat-card glass">
+            <i class="fa-solid fa-dumbbell stat-icon orange"></i>
+            <div class="stat-value" id="stat-total-workouts">0</div>
+            <div class="stat-label">Toplam Antrenman</div>
+          </div>
+          <div class="stat-card glass">
+            <i class="fa-solid fa-fire stat-icon orange"></i>
+            <div class="stat-value" id="stat-streak">0</div>
+            <div class="stat-label">Haftalık Seri</div>
+          </div>
+          <div class="stat-card glass">
+            <i class="fa-solid fa-droplet stat-icon blue"></i>
+            <div class="stat-value" id="stat-water-success">0%</div>
+            <div class="stat-label">Su Başarısı</div>
+          </div>
+          <div class="stat-card glass">
+            <i class="fa-solid fa-calendar-check stat-icon green"></i>
+            <div class="stat-value" id="stat-total-days">0</div>
+            <div class="stat-label">Toplam Gün</div>
+          </div>
+        </div>
+
+        <!-- Today's Workout Card -->
+        <div class="section-header reveal">
+          <h3 class="section-title">
+            <i class="fa-solid fa-bolt orange"></i>
+            Günün Antrenmanı
+          </h3>
+          <span class="day-badge" id="today-day-badge">—</span>
+        </div>
+
+        <div class="workout-card glass reveal" id="home-workout-card">
+          <!-- Filled by JS -->
+        </div>
+
+        <!-- Water Card -->
+        <div class="section-header reveal">
+          <h3 class="section-title">
+            <i class="fa-solid fa-droplet blue"></i>
+            Günlük Su Takibi
+          </h3>
+        </div>
+        <div class="water-card glass reveal" id="home-water-card">
+          <!-- Filled by JS -->
+        </div>
+
+        <!-- Nutrition Summary -->
+        <div class="section-header reveal">
+          <h3 class="section-title">
+            <i class="fa-solid fa-utensils orange"></i>
+            Beslenme Özeti
+          </h3>
+        </div>
+        <div class="nutrition-summary-card glass reveal" id="home-nutrition-summary">
+          <!-- Filled by JS -->
+        </div>
+
+      </section>
+
+      <!-- ══════════════════════════════════ -->
+      <!--         TAB: ANTRENMAN            -->
+      <!-- ══════════════════════════════════ -->
+      <section class="tab-pane" id="tab-workout" role="tabpanel">
+
+        <div class="page-header reveal">
+          <h2 class="page-title">
+            <i class="fa-solid fa-dumbbell orange"></i>
+            Antrenman
+          </h2>
+          <span class="day-badge" id="workout-day-badge">—</span>
+        </div>
+
+        <!-- Day Selector -->
+        <div class="day-selector glass reveal" id="day-selector">
+          <button class="day-btn active" data-day="1">Pzt</button>
+          <button class="day-btn" data-day="2">Sal</button>
+          <button class="day-btn" data-day="3">Çar</button>
+          <button class="day-btn" data-day="4">Per</button>
+          <button class="day-btn" data-day="5">Cum</button>
+          <button class="day-btn" data-day="6">Cmt</button>
+          <button class="day-btn" data-day="0">Paz</button>
+        </div>
+
+        <!-- Workout Content -->
+        <div id="workout-content" class="reveal">
+          <!-- Filled by JS -->
+        </div>
+
+      </section>
+
+      <!-- ══════════════════════════════════ -->
+      <!--          TAB: BESLENME            -->
+      <!-- ══════════════════════════════════ -->
+      <section class="tab-pane" id="tab-nutrition" role="tabpanel">
+
+        <div class="page-header reveal">
+          <h2 class="page-title">
+            <i class="fa-solid fa-apple-whole orange"></i>
+            Beslenme
+          </h2>
+          <span class="page-date" id="nutrition-date">—</span>
+        </div>
+
+        <!-- Macro Summary Rings -->
+        <div class="macro-rings-card glass reveal" id="macro-rings-card">
+          <!-- Filled by JS -->
+        </div>
+
+        <!-- Meal Cards -->
+        <div id="meal-cards-container" class="reveal">
+          <!-- Filled by JS -->
+        </div>
+
+        <!-- Macro Input -->
+        <div class="section-header reveal">
+          <h3 class="section-title">
+            <i class="fa-solid fa-plus orange"></i>
+            Makro Takibi — Yiyecek Ekle
+          </h3>
+        </div>
+        <div class="macro-input-card glass reveal">
+          <div class="macro-input-grid">
+            <div class="input-group">
+              <label class="input-label" for="food-name">Yiyecek Adı</label>
+              <input type="text" id="food-name" class="app-input" placeholder="Tavuk Göğsü" autocomplete="off" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="food-protein">Protein (g)</label>
+              <input type="number" id="food-protein" class="app-input" placeholder="0" min="0" step="0.1" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="food-carb">Karbonhidrat (g)</label>
+              <input type="number" id="food-carb" class="app-input" placeholder="0" min="0" step="0.1" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="food-fat">Yağ (g)</label>
+              <input type="number" id="food-fat" class="app-input" placeholder="0" min="0" step="0.1" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="food-calories">Kalori (kcal)</label>
+              <input type="number" id="food-calories" class="app-input" placeholder="0" min="0" step="1" />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full" id="add-food-btn">
+            <i class="fa-solid fa-plus"></i> Ekle
+          </button>
+        </div>
+
+        <!-- Food Log -->
+        <div class="section-header reveal">
+          <h3 class="section-title">
+            <i class="fa-solid fa-list orange"></i>
+            Bugünkü Yiyecekler
+          </h3>
+          <button class="btn-ghost btn-sm" id="clear-food-log">Temizle</button>
+        </div>
+        <div id="food-log-container" class="reveal">
+          <!-- Filled by JS -->
+        </div>
+
+      </section>
+
+      <!-- ══════════════════════════════════ -->
+      <!--          TAB: GELİŞİM             -->
+      <!-- ══════════════════════════════════ -->
+      <section class="tab-pane" id="tab-progress" role="tabpanel">
+
+        <div class="page-header reveal">
+          <h2 class="page-title">
+            <i class="fa-solid fa-chart-line orange"></i>
+            Gelişim
+          </h2>
+        </div>
+
+        <!-- Add Measurement -->
+        <div class="section-header reveal">
+          <h3 class="section-title">
+            <i class="fa-solid fa-ruler orange"></i>
+            Yeni Ölçüm Ekle
+          </h3>
+        </div>
+        <div class="measurement-input-card glass reveal">
+          <div class="meas-grid">
+            <div class="input-group">
+              <label class="input-label" for="meas-date">Tarih</label>
+              <input type="date" id="meas-date" class="app-input" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="meas-weight">Kilo (kg)</label>
+              <input type="number" id="meas-weight" class="app-input" placeholder="75.5" min="0" step="0.1" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="meas-height">Boy (cm)</label>
+              <input type="number" id="meas-height" class="app-input" placeholder="178" min="0" step="0.5" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="meas-waist">Bel (cm)</label>
+              <input type="number" id="meas-waist" class="app-input" placeholder="80" min="0" step="0.5" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="meas-chest">Göğüs (cm)</label>
+              <input type="number" id="meas-chest" class="app-input" placeholder="95" min="0" step="0.5" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="meas-arm">Kol (cm)</label>
+              <input type="number" id="meas-arm" class="app-input" placeholder="35" min="0" step="0.5" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="meas-shoulder">Omuz (cm)</label>
+              <input type="number" id="meas-shoulder" class="app-input" placeholder="110" min="0" step="0.5" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="meas-hip">Kalça (cm)</label>
+              <input type="number" id="meas-hip" class="app-input" placeholder="95" min="0" step="0.5" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="meas-leg">Bacak (cm)</label>
+              <input type="number" id="meas-leg" class="app-input" placeholder="55" min="0" step="0.5" />
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="meas-fat">Yağ Oranı (%)</label>
+              <input type="number" id="meas-fat" class="app-input" placeholder="15" min="0" max="60" step="0.1" />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full" id="save-measurement-btn">
+            <i class="fa-solid fa-floppy-disk"></i> Kaydet
+          </button>
+        </div>
+
+        <!-- Period selector -->
+        <div class="period-selector reveal" id="period-selector">
+          <button class="period-btn active" data-period="weekly">Haftalık</button>
+          <button class="period-btn" data-period="monthly">Aylık</button>
+        </div>
+
+        <!-- Charts -->
+        <div class="chart-section reveal">
+          <div class="chart-card glass">
+            <h4 class="chart-title">
+              <i class="fa-solid fa-weight-scale orange"></i>
+              Kilo Grafiği
+            </h4>
+            <canvas id="weight-chart" class="progress-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-section reveal">
+          <div class="chart-card glass">
+            <h4 class="chart-title">
+              <i class="fa-solid fa-percent orange"></i>
+              Yağ Oranı Grafiği
+            </h4>
+            <canvas id="fat-chart" class="progress-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-section reveal">
+          <div class="chart-card glass">
+            <h4 class="chart-title">
+              <i class="fa-solid fa-ruler-horizontal orange"></i>
+              Vücut Ölçüleri
+            </h4>
+            <canvas id="body-chart" class="progress-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Measurement History -->
+        <div class="section-header reveal">
+          <h3 class="section-title">
+            <i class="fa-solid fa-clock-rotate-left orange"></i>
+            Ölçüm Geçmişi
+          </h3>
+        </div>
+        <div id="measurement-history" class="reveal">
+          <!-- Filled by JS -->
+        </div>
+
+        <!-- Change Summary -->
+        <div class="section-header reveal">
+          <h3 class="section-title">
+            <i class="fa-solid fa-arrow-trend-up orange"></i>
+            Değişim Özeti
+          </h3>
+        </div>
+        <div class="glass change-summary-card reveal" id="change-summary">
+          <!-- Filled by JS -->
+        </div>
+
+      </section>
+
+      <!-- ══════════════════════════════════ -->
+      <!--          TAB: AYARLAR             -->
+      <!-- ══════════════════════════════════ -->
+      <section class="tab-pane" id="tab-settings" role="tabpanel">
+
+        <div class="page-header reveal">
+          <h2 class="page-title">
+            <i class="fa-solid fa-gear orange"></i>
+            Ayarlar
+          </h2>
+        </div>
+
+        <!-- Water Goal -->
+        <div class="settings-section reveal">
+          <h3 class="settings-section-title">
+            <i class="fa-solid fa-droplet blue"></i>
+            Su Hedefi
+          </h3>
+          <div class="glass settings-card">
+            <div class="input-group">
+              <label class="input-label" for="water-goal-input">Günlük Su Hedefi (ml)</label>
+              <input type="number" id="water-goal-input" class="app-input" placeholder="3000" min="500" max="10000" step="250" />
+            </div>
+            <button class="btn btn-primary" id="save-water-goal-btn">
+              <i class="fa-solid fa-floppy-disk"></i> Kaydet
+            </button>
+          </div>
+        </div>
+
+        <!-- Macro Goals -->
+        <div class="settings-section reveal">
+          <h3 class="settings-section-title">
+            <i class="fa-solid fa-chart-pie orange"></i>
+            Makro Hedefleri
+          </h3>
+          <div class="glass settings-card">
+            <div class="settings-grid">
+              <div class="input-group">
+                <label class="input-label" for="goal-protein">Protein (g)</label>
+                <input type="number" id="goal-protein" class="app-input" placeholder="150" min="0" step="5" />
+              </div>
+              <div class="input-group">
+                <label class="input-label" for="goal-carb">Karbonhidrat (g)</label>
+                <input type="number" id="goal-carb" class="app-input" placeholder="200" min="0" step="5" />
+              </div>
+              <div class="input-group">
+                <label class="input-label" for="goal-fat">Yağ (g)</label>
+                <input type="number" id="goal-fat" class="app-input" placeholder="60" min="0" step="5" />
+              </div>
+              <div class="input-group">
+                <label class="input-label" for="goal-calories">Kalori (kcal)</label>
+                <input type="number" id="goal-calories" class="app-input" placeholder="2000" min="0" step="50" />
+              </div>
+            </div>
+            <button class="btn btn-primary" id="save-macro-goals-btn">
+              <i class="fa-solid fa-floppy-disk"></i> Kaydet
+            </button>
+          </div>
+        </div>
+
+        <!-- Theme -->
+        <div class="settings-section reveal">
+          <h3 class="settings-section-title">
+            <i class="fa-solid fa-palette orange"></i>
+            Tema
+          </h3>
+          <div class="glass settings-card">
+            <div class="theme-btns">
+              <button class="theme-btn active" data-theme="dark" id="theme-dark">
+                <i class="fa-solid fa-moon"></i>
+                Dark
+              </button>
+              <button class="theme-btn" data-theme="oled" id="theme-oled">
+                <i class="fa-solid fa-circle"></i>
+                OLED Black
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="settings-section reveal">
+          <h3 class="settings-section-title">
+            <i class="fa-regular fa-bell orange"></i>
+            Bildirimler
+          </h3>
+          <div class="glass settings-card">
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <span class="settings-row-label">Tarayıcı Bildirimleri</span>
+                <span class="settings-row-desc">Öğün ve su hatırlatıcıları</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="notif-toggle" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Management -->
+        <div class="settings-section reveal">
+          <h3 class="settings-section-title">
+            <i class="fa-solid fa-database orange"></i>
+            Veri Yönetimi
+          </h3>
+          <div class="glass settings-card settings-data-btns">
+            <button class="btn btn-secondary" id="export-btn">
+              <i class="fa-solid fa-download"></i>
+              JSON Olarak İndir
+            </button>
+            <label class="btn btn-secondary" for="import-file">
+              <i class="fa-solid fa-upload"></i>
+              JSON İçe Aktar
+            </label>
+            <input type="file" id="import-file" accept=".json" class="hidden-input" />
+            <button class="btn btn-danger" id="reset-btn">
+              <i class="fa-solid fa-trash"></i>
+              Tüm Verileri Sil
+            </button>
+          </div>
+        </div>
+
+        <!-- App Info -->
+        <div class="settings-section reveal">
+          <div class="app-info-card glass">
+            <div class="app-info-logo">EA</div>
+            <h3 class="app-info-name">Emir ANTRENMAN</h3>
+            <p class="app-info-slogan">Disiplin Kazandırır.</p>
+            <p class="app-info-version">v1.0.0</p>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- ─────────── BOTTOM NAVIGATION ─────────── -->
+    <nav class="bottom-nav glass-nav" id="bottom-nav" role="navigation" aria-label="Ana menü">
+      <button class="nav-item active" data-tab="home" aria-label="Ana Sayfa" role="tab" aria-selected="true">
+        <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+        <span class="nav-label">Ana Sayfa</span>
+        <span class="nav-active-dot"></span>
+      </button>
+      <button class="nav-item" data-tab="workout" aria-label="Antrenman" role="tab" aria-selected="false">
+        <span class="nav-icon"><i class="fa-solid fa-dumbbell"></i></span>
+        <span class="nav-label">Antrenman</span>
+        <span class="nav-active-dot"></span>
+      </button>
+      <button class="nav-item" data-tab="nutrition" aria-label="Beslenme" role="tab" aria-selected="false">
+        <span class="nav-icon"><i class="fa-solid fa-bowl-food"></i></span>
+        <span class="nav-label">Beslenme</span>
+        <span class="nav-active-dot"></span>
+      </button>
+      <button class="nav-item" data-tab="progress" aria-label="Gelişim" role="tab" aria-selected="false">
+        <span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span>
+        <span class="nav-label">Gelişim</span>
+        <span class="nav-active-dot"></span>
+      </button>
+      <button class="nav-item" data-tab="settings" aria-label="Ayarlar" role="tab" aria-selected="false">
+        <span class="nav-icon"><i class="fa-solid fa-gear"></i></span>
+        <span class="nav-label">Ayarlar</span>
+        <span class="nav-active-dot"></span>
+      </button>
+    </nav>
+
+  </div><!-- /#app -->
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--              TOAST CONTAINER                -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!--           WORKOUT COMPLETE OVERLAY          -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="workout-complete-overlay" class="workout-complete-overlay hidden">
+    <div class="workout-complete-content">
+      <div class="complete-emoji">🏆</div>
+      <h2 class="complete-title">Harika!</h2>
+      <p class="complete-desc">Bugünkü antrenman tamamlandı!</p>
+      <div class="complete-confetti" id="confetti-container"></div>
+      <button class="btn btn-primary" id="close-complete-btn">Devam Et</button>
+    </div>
+  </div>
+
+  <!-- App JS -->
+  <script src="script.js"></script>
+</body>
+</html>
